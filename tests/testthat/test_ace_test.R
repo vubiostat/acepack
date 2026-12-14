@@ -28,7 +28,7 @@ test_that("Repeats known results for n=5",
   
   expect_equal(x$n, 120)
   expect_equal(x$ace, 0.1809508,  tolerance=1e-6)
-  expect_equal(x$pval, 0.8347107, tolerance=1e-6)
+  expect_equal(x$pval, 101 / 120, tolerance = 1e-6)
 })
 
 test_that("Pulls variable names",
@@ -95,4 +95,12 @@ test_that("Length of 'x' and 'y' must be the same",
   expect_error(acetest(1:2, 5:10), "Length of 'x' and 'y' must be the same")
 })
 
-  
+test_that("Exact ACE permutation test includes ties", {
+  x <- c(0, 0, 0, 1, 0, 0)
+  y <- c(0, 2, 1, 7, 3, 5)
+  result <- acetest(x, y, nperm = 720)
+
+  expect_true(result$exact)
+  expect_equal(result$n, 720)
+  expect_equal(result$pval, 1 / 6)
+}) 
