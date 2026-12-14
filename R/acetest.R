@@ -184,7 +184,12 @@ acetest <- function(x, y = NULL, nperm = 999, ...)
       cor(a$tx[,1], a$ty, ...)
     })
   }
-  pval <- (sum(tp > ace.cor) + 1) / (nperm + 1)
+k <- sum(tp >= ace.cor)
+pval <- if (exact) {
+  k / length(tp)
+} else {
+  (k + 1) / (length(tp) + 1)
+}
   
   structure(
     list(ace = ace.cor, pval = pval, exact=exact, n=nperm,
@@ -215,13 +220,7 @@ print.acetest <- function(x, ...)
   cat('\nalternative hypothesis:',x$xname,'and', x$yname, 'are dependent\n', ...)
   cat("Ace correlation \u03c1 =", x$ace, "\n", ...)
   pval <- format(x$pval, scientific=if(x$pval < 0.0001) TRUE else FALSE)
-  if(1/(x$n+1) == x$pval)
-  {
-    cat("p-value <", pval, "\n", ...)
-  } else
-  {
-    cat("p-value =", pval, "\n", ...)
-  }
+  cat("p-value =", pval, "\n", ...)
   cat("\n", ...)
   invisible(x)
 }
