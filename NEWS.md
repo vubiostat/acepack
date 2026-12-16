@@ -1,5 +1,9 @@
 # *News*
 
+## 1.6.4
+
+* Fix for acetest p-value with ties.
+
 ## 1.6.3
 
 * Fixed typo in NEWS
